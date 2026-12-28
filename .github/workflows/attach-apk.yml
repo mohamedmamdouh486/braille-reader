@@ -5,10 +5,6 @@ name: Attach APK to draft v1.1 and publish
 # GITHUB_TOKEN (contents: write) — no PAT needed.
 
 on:
-  push:
-    paths:
-      - 'braille-reader-1.1.apk'
-      - '.github/workflows/attach-apk.yml'
   workflow_dispatch:
 
 permissions:

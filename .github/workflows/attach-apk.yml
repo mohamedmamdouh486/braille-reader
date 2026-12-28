@@ -1,0 +1,49 @@
+name: Attach APK to draft v1.1 and publish
+
+# Uploads braille-reader-1.1.apk (committed temporarily) as a release asset on the
+# draft release named v1.1, then publishes that draft. Uses the workflow's own
+# GITHUB_TOKEN (contents: write) — no PAT needed.
+
+on:
+  push:
+    paths:
+      - 'braille-reader-1.1.apk'
+      - '.github/workflows/attach-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload asset and publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          FILE=braille-reader-1.1.apk
+          ls -l "$FILE"
+          echo "size_bytes=$(stat -c %s "$FILE")"
+          sha256sum "$FILE"
+          echo "magic=$(head -c 2 "$FILE")"
+          RID=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[] | select(.draft == true) | select(.name == "v1.1" or .tag_name == "v1.1") | .id' | head -1)
+          echo "draft_release_id=$RID"
+          test -n "$RID"
+          UPLOAD=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RID" --jq '.upload_url' | sed 's/{.*//')
+          echo "upload_url=$UPLOAD"
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/vnd.android.package-archive" \
+            --data-binary @"$FILE" \
+            "$UPLOAD?name=$FILE" > asset.json
+          head -c 600 asset.json
+          python3 -c "import json;d=json.load(open('asset.json'));assert d.get('state')=='uploaded',d;print('asset',d['name'],d['size'],d['content_type'])"
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/$RID" \
+            -f tag_name=v1.1 -f name=v1.1 -F draft=false > /dev/null
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RID" --jq '{tag: .tag_name, draft: .draft, assets: [.assets[] | {name, size, browser_download_url}]}'

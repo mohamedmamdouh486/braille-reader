@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">قارئ برايل</string>
+    <string name="btn_capture">التقاط صورة بالكاميرا</string>
+    <string name="btn_pick">اختيار صورة من الملفات</string>
+    <string name="btn_speak">قراءة النص بصوت عالٍ</string>
+    <string name="btn_copy">نسخ النص</string>
+    <string name="btn_share">مشاركة النص</string>
+    <string name="result_hint">النص المقروء من صورة البرايل</string>
+    <string name="model_needed">محتاج تنزيل ملف النموذج مرة واحدة بس (حوالي ٢٦ ميجا). جاري التنزيل تلقائيًا، استنى لحد ما يخلص.</string>
+    <string name="model_downloading">جاري تنزيل النموذج… استنى لحد ما يخلص</string>
+    <string name="model_failed">تعذر تنزيل النموذج: %1$s. اتأكد من الإنترنت وأعد فتح التطبيق.</string>
+    <string name="loading_engine">جاري تجهيز محرك القراءة…</string>
+    <string name="engine_failed">تعذر تشغيل محرك القراءة: %1$s</string>
+    <string name="engine_not_ready">محرك القراءة لسه مش جاهز، استنى شوية وجرب تاني</string>
+    <string name="ready">جاهز. صوّر صفحة البرايل بكاميرا التليفون أو اختار صورة من الملفات.</string>
+    <string name="reading">جاري قراءة الصورة…</string>
+    <string name="done">تم. عدد خلايا البرايل المقروءة: %1$d</string>
+    <string name="no_braille">مالقيتش برايل في الصورة. قرّب الكاميرا من الورقة وصوّرها في نور كويس.</string>
+    <string name="read_failed">حصل خطأ في القراءة: %1$s</string>
+    <string name="image_failed">تعذر فتح الصورة</string>
+    <string name="image_failed_detail">تعذر فتح الصورة: %1$s</string>
+    <string name="camera_failed">تعذر فتح الكاميرا: %1$s</string>
+    <string name="copied">تم نسخ النص</string>
+    <string name="nothing_to_copy">مفيش نص يتنسخ</string>
+    <string name="nothing_to_say">مفيش نص يتقرأ</string>
+</resources>
